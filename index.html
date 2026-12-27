@@ -785,6 +785,227 @@ footer a { color: rgba(255,215,0,0.6); text-decoration: none; }
 }
 </style>
 </head>
+
+<!-- ================================================= -->
+<!-- YURII ROVKOV | GLOBAL DIGITAL IDENTITY -->
+<!-- ROVKOV.COM + PISNIPRO.PP.UA -->
+<!-- ================================================= -->
+
+<meta name="author" content="Yurii Rovkov">
+
+<script>
+(function () {
+  "use strict";
+
+  var host = location.hostname.replace(/^www\./, "").toLowerCase();
+
+  if (host !== "rovkov.com" && host !== "pisnipro.pp.ua") {
+    return;
+  }
+
+  var isPisniPro = host === "pisnipro.pp.ua";
+  var root = "https://" + host + "/";
+  var personId = "https://rovkov.com/#person";
+
+  var countries = [
+    "Ukraine",
+    "United States",
+    "Canada",
+    "United Kingdom",
+    "Germany",
+    "France",
+    "Spain",
+    "Italy",
+    "Poland",
+    "Czechia",
+    "Netherlands",
+    "Switzerland",
+    "Austria",
+    "Australia",
+    "Japan",
+    "United Arab Emirates"
+  ].map(function (name) {
+    return {
+      "@type": "Country",
+      "name": name
+    };
+  });
+
+  var person = {
+    "@type": "Person",
+    "@id": personId,
+    "name": "Yurii Rovkov",
+    "givenName": "Yurii",
+    "familyName": "Rovkov",
+    "alternateName": [
+      "Юрий Ровков",
+      "Юрій Ровков",
+      "Yuri Rovkov",
+      "Yurii Rovkov"
+    ],
+    "url": "https://rovkov.com/",
+    "email": "rovkov.com@gmail.com",
+    "telephone": "+380977789833",
+    "description": "Yurii Rovkov is an international digital entrepreneur, AI creative producer, content creator and founder of ROVKOV CREATOR and PisniPro. He develops digital projects combining artificial intelligence, creative technologies, personalized music production, digital marketing and online business solutions. He is also an independent business partner of PM-International, promoting FitLine products and international business opportunities.",
+    "jobTitle": [
+      "Digital Entrepreneur",
+      "Creative Producer",
+      "AI Content Creator",
+      "Founder",
+      "Independent Business Partner"
+    ],
+    "knowsLanguage": [
+      "Russian",
+      "Ukrainian",
+      "English"
+    ],
+    "knowsAbout": [
+      "Artificial Intelligence",
+      "AI Content Creation",
+      "AI Video Production",
+      "Creative Technologies",
+      "Digital Entrepreneurship",
+      "Digital Marketing",
+      "Music Production",
+      "Personalized Song Creation",
+      "Video Production",
+      "Online Business",
+      "Affiliate Marketing",
+      "PM-International",
+      "FitLine"
+    ],
+    "sameAs": [
+      "https://www.instagram.com/rovkov.creator/",
+      "https://www.tiktok.com/@rovkov",
+      "https://www.facebook.com/rovkov.yuri",
+      "https://t.me/Rovkov"
+    ],
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "contactType": "Business inquiries",
+      "telephone": "+380977789833",
+      "email": "rovkov.com@gmail.com",
+      "availableLanguage": [
+        "Russian",
+        "Ukrainian",
+        "English"
+      ],
+      "url": "https://t.me/Rovkov"
+    }
+  };
+
+  var rovkovCreator = {
+    "@type": "Organization",
+    "@id": "https://rovkov.com/#organization",
+    "name": "ROVKOV CREATOR",
+    "url": "https://rovkov.com/",
+    "description": "International creative brand founded by Yurii Rovkov, focused on AI content production, creative technologies, music, video and digital services.",
+    "founder": {
+      "@id": personId
+    },
+    "areaServed": countries
+  };
+
+  var pisniPro = {
+    "@type": "Organization",
+    "@id": "https://pisnipro.pp.ua/#organization",
+    "name": "PisniPro",
+    "url": "https://pisnipro.pp.ua/",
+    "description": "Custom song creation project founded by Yurii Rovkov, offering personalized music and creative songwriting services.",
+    "founder": {
+      "@id": personId
+    },
+    "areaServed": countries
+  };
+
+  var pmLinks = [
+    "https://www.pmebusiness.com/registrationv2/?TP=22630695&country=de&lang=en",
+    "https://registration.pm-international.com/?TP=22630695",
+    "https://22630695.fitline.com",
+    "https://mypremiumline.com/bs/22630695"
+  ];
+
+  var websiteId = root + "#website";
+  var pageUrl = location.origin + location.pathname;
+
+  var website = {
+    "@type": "WebSite",
+    "@id": websiteId,
+    "url": root,
+    "name": isPisniPro ? "PisniPro" : "ROVKOV CREATOR",
+    "inLanguage": isPisniPro
+      ? ["uk", "ru", "en"]
+      : ["en", "uk", "ru"],
+    "creator": {
+      "@id": personId
+    },
+    "publisher": {
+      "@id": isPisniPro
+        ? "https://pisnipro.pp.ua/#organization"
+        : "https://rovkov.com/#organization"
+    }
+  };
+
+  var currentDescription = isPisniPro
+    ? "PisniPro — personalized custom song creation project founded by Yurii Rovkov."
+    : "Yurii Rovkov — founder of ROVKOV CREATOR, international AI creative production and digital projects.";
+
+  var page = {
+    "@type": "WebPage",
+    "@id": pageUrl + "#webpage",
+    "url": pageUrl,
+    "name": document.title || (
+      isPisniPro
+        ? "PisniPro | Yurii Rovkov"
+        : "Yurii Rovkov | ROVKOV CREATOR"
+    ),
+    "description": currentDescription,
+    "isPartOf": {
+      "@id": websiteId
+    },
+    "about": {
+      "@id": personId
+    },
+    "author": {
+      "@id": personId
+    },
+    "publisher": {
+      "@id": isPisniPro
+        ? "https://pisnipro.pp.ua/#organization"
+        : "https://rovkov.com/#organization"
+    },
+    "relatedLink": pmLinks
+  };
+
+  var graph = {
+    "@context": "https://schema.org",
+    "@graph": [
+      person,
+      rovkovCreator,
+      pisniPro,
+      website,
+      page
+    ]
+  };
+
+  var script = document.createElement("script");
+  script.type = "application/ld+json";
+  script.textContent = JSON.stringify(graph);
+
+  document.head.appendChild(script);
+
+  if (!document.querySelector('meta[name="description"]')) {
+    var description = document.createElement("meta");
+    description.name = "description";
+    description.content = currentDescription;
+    document.head.appendChild(description);
+  }
+
+})();
+</script>
+
+<!-- END YURII ROVKOV GLOBAL IDENTITY -->
+
 <body>
 
 <canvas id="bg-canvas"></canvas>
